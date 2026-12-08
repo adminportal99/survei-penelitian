@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research Survey Access</title>
+<meta name="claude:search" content="Halaman gerbang verifikasi responden survei penelitian. Responden mengetik nomor registrasi karyawan; yang terdaftar diarahkan ke link kuesioner, yang tidak terdaftar menerima ucapan terima kasih. Kartu sempit bergaya aplikasi seluler dengan header biru tua dan tombol hijau toska. Dilengkapi panel admin untuk menyusun daftar terenkripsi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+/* VOICE: tenang, formal, ringkas seperti kartu akses resmi.
+   IDEA: kartu pemeriksaan pintu masuk (gate pass) penelitian.
+   PICTURE: formulir itu sendiri, satu kolom, header biru tua.
+   COLOUR and TYPE: biru tua #123b52, toska #0f7a6c, latar #f2f6f8; Inter.
+   LAYOUT: satu kartu ≤480px di tengah, header penuh, catatan di kaki. */
+:root{color-scheme:light dark;--bg:light-dark(#dfe7ec,#0b1a22);--card:light-dark(#f2f6f8,#11252f);--ink:light-dark(#10222c,#e6eef2);--mut:light-dark(#4a5d68,#a6b8c2);--head:#123b52;--acc:#0f7a6c;--acc2:#0b5f54;--line:light-dark(#cfdbe2,#2a4250);--field:light-dark(#fff,#0d1e27);--bad:light-dark(#a2361c,#f0a08a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;justify-content:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.card{width:100%;max-width:480px;min-height:100vh;background:var(--card);display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--line)}
+header{background:var(--head);color:#fff;padding:28px 24px 22px}
+header h1{margin:0 0 14px;font-size:30px;line-height:1.1;font-weight:700}
+header p{margin:0;font-size:18px;line-height:1.35;color:#d9e8ef}
+header small{display:block;margin-top:22px;font-size:13px;font-weight:600;color:#8fd6c8}
+main{padding:28px 24px;flex:1}
+h2{margin:0 0 8px;font-size:24px;font-weight:500;line-height:1.2}
+.lead{margin:0 0 24px;color:var(--mut)}
+label{display:block;font-weight:600;margin-bottom:8px}
+input,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:12px 14px;min-height:48px}
+input:focus-visible,textarea:focus-visible,.btn:focus-visible{outline:3px solid #5cc2b1;outline-offset:2px}
+.err{color:var(--bad);font-size:14px;margin:6px 0 0;min-height:1.4em}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin-top:18px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:600 18px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--acc2)}.btn[disabled]{opacity:.7;cursor:wait}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line);font-size:16px}
+.spin{width:18px;height:18px;border:2px solid #fff6;border-top-color:#fff;border-radius:50%;animation:r .8s linear infinite}@keyframes r{to{transform:rotate(1turn)}}
+.state{display:none}.state.on{display:block;animation:f .2s ease-out}@keyframes f{from{opacity:0;transform:translateY(4px)}}
+.badge{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;padding:6px 12px;border-radius:99px;margin-bottom:14px}
+.ok{background:light-dark(#d6efe9,#123d36);color:light-dark(#0b5f54,#8fd6c8)}
+.no{background:light-dark(#e3eaee,#1c3341);color:var(--mut)}
+.box{border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:15px;color:var(--mut);margin-top:16px}
+footer{padding:16px 24px 24px;text-align:center;font-size:13px;color:var(--mut)}
+.demo{font-size:13px;color:var(--mut);margin-top:14px}
+code{font-size:14px;overflow-wrap:anywhere}
+</style>
+<div class="card">
+<header>
+  <h1>Research Survey Access</h1>
+  <p>Pengendalian Dokumen, Pemahaman SOP, dan Kepatuhan Prosedur Kerja</p>
+  <small>PILOT STUDY 2026</small>
+</header>
+<main>
+  <section id="sVerify" class="state on" aria-live="polite">
+    <h2>Verifikasi Responden</h2>
+    <p class="lead">Silakan masukkan nomor registrasi karyawan untuk melanjutkan.</p>
+    <form id="fVerify" novalidate="">
+      <label for="noreg">Nomor Registrasi (NoReg)</label>
+      <input id="noreg" name="noreg" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Masukkan NoReg Anda" aria-describedby="eNoreg">
+      <p class="err" id="eNoreg" role="alert"></p>
+      <button class="btn" id="bVerify" type="submit">Verifikasi &amp; Lanjutkan</button>
+    </form>
+    <p class="demo" id="demoNote">Mode contoh: coba <code>CONTOH001</code> (terdaftar) atau <code>ABC123</code> (tidak terdaftar).</p>
+  </section>
+
+  <section id="sOk" class="state" aria-live="polite">
+    <span class="badge ok">✓ NoReg terverifikasi</span>
+    <h2>Terima kasih, Anda terdaftar sebagai responden</h2>
+    <p class="lead">Kuesioner sedang dibuka. Jawablah sesuai pengalaman kerja Anda sehari-hari; tidak ada jawaban benar atau salah.</p>
+    <a class="btn" id="aSurvey" href="#" rel="noopener">Buka Kuesioner</a>
+    <div class="box">Kalau kuesioner tidak terbuka sendiri dalam beberapa detik, tekan tombol di atas. NoReg Anda tidak disimpan dan tidak ikut terkirim ke kuesioner.</div>
+  </section>
+
+  <section id="sNo" class="state" aria-live="polite">
+    <span class="badge no">NoReg tidak ditemukan</span>
+    <h2>Terima kasih atas kesediaan Anda</h2>
+    <p class="lead">Pada tahap ini survei hanya ditujukan bagi karyawan yang sudah terdaftar sebagai responden penelitian. Partisipasi Anda tetap kami hargai.</p>
+    <div class="box">Merasa sudah terdaftar? Periksa kembali penulisan NoReg Anda, lalu coba lagi.</div>
+    <button class="btn sec" id="bRetry" type="button">Periksa ulang NoReg</button>
+  </section>
+
+  <section id="sAdmin" class="state">
+    <h2>Panel Peneliti</h2>
+    <p class="lead">Susun daftar responden terenkripsi. NoReg tidak tersimpan dalam bentuk teks biasa di halaman.</p>
+    <label for="tpl">Link survei (Microsoft Forms)</label>
+    <input id="tpl" placeholder="https://forms.office.com/r/...">
+    <p class="err" id="eTpl"></p>
+    <p class="demo" style="margin-top:-4px">Pakai link biasa dari tombol Collect responses di Microsoft Forms. NoReg tidak ikut terkirim ke kuesioner.</p>
+    <label for="list" style="margin-top:16px">Daftar NoReg (satu per baris)</label>
+    <textarea id="list" rows="8"></textarea>
+    <p class="err" id="eList"></p>
+    <button class="btn" id="bGen" type="button">Buat data terenkripsi</button>
+    <p class="demo" id="prog"></p>
+    <label for="out" style="margin-top:12px">Hasil (salin, lalu ganti isi blok data di halaman)</label>
+    <textarea id="out" rows="6" readonly=""></textarea>
+    <button class="btn" id="bDl" type="button">Unduh index.html siap pakai</button>
+    <button class="btn sec" id="bCopy" type="button">Salin hasil saja</button>
+  </section>
+</main>
+<footer>NoReg digunakan untuk verifikasi kelayakan peserta.<br>Partisipasi penelitian bersifat sukarela.</footer>
+</div>
+
+<script id="data" type="application/json">{"v":1,"iter":100000,"salt":"6RM0Liy1UgcoMLCx8ZW7MA==","items":[{"t":"0b7fdf9429c23b1e52680edaa9b5dc3d","iv":"Vu7U7H2SSzGFNvbN","c":"MnigfNO8qaS4LDnINro4btO5OWjRzmrEttF4F2ojJc1RGi70Vlo8oBgVYqCKmJ/OocKsDsQsYiPj9w=="},{"t":"15691540d608c6bb3d5f9d4281dd7722","iv":"RQ7yQ2tQeO3b5vgW","c":"Q3gvRWjhtND6vHw+qbSMTZ010z8V4ujG2OuKYmg8Wdc4/5qlZ+0z1nB54UwuiLLLAIwmIyWs5fAhDA=="},{"t":"294205768b05c7ba4fcf6a101ed9bbc0","iv":"yXB/oyftBq7ixfkP","c":"I9t/p+x6l0KVlSPhS6pCj6FMJlg6IVq/Q7ePcIq6fq8QfP0QvKVo8LjIXSB2fan14RBHUIvvY4r7rA=="},{"t":"2c995d160a6bd7f49c3b2e8e70f349b5","iv":"Ut7HwPqxES0GGIuF","c":"AW5PTIOyJtaEY/ddoo92eACD22tyAmkaOTDLwhWw+Ay6aaR4SxHgGZQRkw64a8n2NL8lFqRaj5qFbA=="},{"t":"2fcd0650cdb357db12fa373703af4eea","iv":"s5EHeghQSJpL+MNc","c":"gRKpLtgQHRDdYl17jtlWgrdvdvtkU40SID7fFLkdXC1lFGUQxXVcLEeA5LqWYFYlcj4jDXnT9Z4pqg=="},{"t":"3a138ab4086b90941fa421a0ed9144e5","iv":"RAoADxFXFjW8wkix","c":"4gwIIVsrCWDBYcE1tE4rThdJepgteUwjd/X22GajNrZ490i5KZGKlACtktQWKS38qBfuid3kJfHdYQ=="},{"t":"4c611fa47cce5a86699e3408fd46c5d4","iv":"8BSjypLUrK9xPnHa","c":"2k87lKy76b16rVoi9Il+P9ct3VRByQGS84DIzjPe1gb9uUgectWH3/00ua6pvoaKiggYxtro5H1QPA=="},{"t":"4c78a2df8706674fba6bad6c1206f06c","iv":"ZIqqvrD9QqO3x3w9","c":"u2E22h+8ACwWCwvgPU3g0hBViXsaqXk6gAN6GTKrGG8TOS7q82W366YhbOjotQuqzuUlSe+c9tcalQ=="},{"t":"52b5e2380de3ba106a3594988a6a1475","iv":"HduR3uC2u9DFRSvn","c":"ZlMu5i/XzIPjQfKKZfE1wTHML8AMYzS4PFL6oOYzLrYil/gsPws0b7fKW1zA6oqwCtZV9s+/lSAMsg=="},{"t":"595484baadf01c4331b6511b4ba1fc73","iv":"aHdUoREeZ4VyZGIu","c":"4ccH2S152m9xBBwBrzunLZxmMk654XSrEJHcoKhxcxoI8RbHCBJosEuoqeVfpLOe1FiBVgOCQdWZHA=="},{"t":"5d5e34f3c915723ff8009964a4fb2e47","iv":"avdW/DuVP11tLWfi","c":"kbpKGURkaswqEYQb1efhA9ZM6xLRI0W4KfwDXm7XBLbxwSDdvCVid9OKk1iHvzuIrkflKFzGIQM7iA=="},{"t":"6c5332a41e33c71f130d22a482c73921","iv":"LB6yVgFyG+2pDar2","c":"ePPgOSXrTHG6bWu2daSsseUPvSABcKidGHagSw1kpXmrcZ13GPfvxGRmzdrDPs1QfBjprDwmaP5EAQ=="},{"t":"6ccff00dbd87bbd16e44784019cb1c54","iv":"9XIPzJfOtCShaczQ","c":"reMCZOUPhUAfN/Zb0b+6gLm7UuODR0NtV2UMuyJerh0ukmYXLx7yq4hUwHT72xWApz0YqCgj9KuJRA=="},{"t":"86eb99d3e5118716871fa7a0502135f7","iv":"ZwBR7r+rPEMwrCBd","c":"JOq+/1IeDs5RvBcpZSQtkQ+9ciKUU1L87hlRTEK1h0mESd5JrZ6fYJPjf0of/FXavWxBjYNg7szskw=="},{"t":"89f5cf72866ca5c5892e12f5bd334e61","iv":"bQ4aydzZuzDDzm5C","c":"RcTY3ibjR+lcSNFVYw0A+Fw5drrIVlp8kmBFwuROLAz2/hZt5II7LozINU1Bur1Py2p2J3Jg0ftqoA=="},{"t":"96ce66413475baa01eee365185380686","iv":"xFAQejiw7gJty2pR","c":"Aycdh+zpt9pA+G/MCpNmXmyYAQ+Umba/hTKrI416aS7QtzBfQE1QB1iBZPLHniNf7tW0b2XhcbgLZw=="},{"t":"9a92722a0ac9ab01163fe96818eb4066","iv":"rIUY3qpH2clVXMsZ","c":"DEzHabT/Xc2doSYACHnz/KQ4N7hiPJwKi7F6yxmugxqC2Qaf3aPB7/wecD638UWDy81F1VkSWTuKug=="},{"t":"9e4ca2d200020a2c35313e4176314949","iv":"awqtMNU06dJPCD/x","c":"1u7T2+VlA38LQfW2WFC2rDjymI/puXADAJW5CAjFM5LB9v0GDsf3dphs8b3CMDMxGmh4Mzgij7AoGQ=="},{"t":"a74e79f678f9c96e1d120e9df790c9be","iv":"fkVTPDdA27ysBVGj","c":"Xo8mxq916wuz6OL8wxCeU26Ach3Rg3OVCV6L7nO7wFk6ksPuFJN4ZXNBoolw1BImIXF4a7laTep/IQ=="},{"t":"aa796d4b9654982ebd82ab90623db9a5","iv":"djaXpUFze0nzgpl7","c":"D4m9ZCVtbBp6HBttOgGAducbzd/Ktd4o9aVDYjuIJ2hPCo5i/aUhRls1LCQdyWBB4mwabtgRhrP8Lg=="},{"t":"be0efed864ffdd8d35aaa52ae92855a0","iv":"6wDs7gaaZgjA30zJ","c":"KIhaVEYXeRXU2PRNqRzbVT+PK51fWi+gX20k3NXU4FpuBradBPd1g+BnW05RM25jAgRrl7JYTFzjvQ=="},{"t":"be6195b3d3e8ae9c5775f8048418322d","iv":"0AoiGYm2Ykrs2dGR","c":"4Yik60m4bqJqS9eyRVPqRXC+4MhueOogoagcde9H4cZj5hQRLxNYZRcVI3fQuHX3lg7/zwpkYYd+cQ=="},{"t":"c6b3943f0d6089fea168a024e2350c3a","iv":"Qnb8Glao5y5YDCE4","c":"SD5xkfjeODodfWkHXyVngAymfd3KGlcY2OUDQE831lSRNSRGXSDa9ZfuWGu+xTvezvDZL/RAN4AKgQ=="},{"t":"ca559e75a20a34eba48fa273e21d979d","iv":"kGJH23KMuIzBJvSv","c":"YBDuxCehEyZNzLCWcaW7qLWOWBeE8j5Z6EtHhu9niZyN/dctPPF5z2AiD6nHLCj65JxJackl5rdKUw=="},{"t":"d82dcce4aa1442e7a05825371bee8243","iv":"k7cWqVzJ4m6YslaL","c":"7fDX4C0uBISJgov6sMOjsOf3XhM8Akh+38KMDOgGM2vtD60kHfy9T7ojw/FWZJYQqGtyn3/uY3nMhA=="},{"t":"d83bf488c29be8a2bc12b5c85b823670","iv":"6TdrVSA9g4/y4IaD","c":"hA5qYMbYJRAeTqvA1OaImngj0dOQUYX3oUTt3lKwEdb66uBXnl/vHZRKYZydIhqDkHPpOwNbhOJjqw=="},{"t":"dcd8a3e13281fdcd9a063d195e5946aa","iv":"F6YICZzmnWhkRsqC","c":"GsLs460fvABzlHq1yLZTu2hh6GO0Lo7KGkfl3gjDnu1hvE+3oscL8+H5M+ZUzJ+7NzVm3Jwt+LSrsg=="},{"t":"e07fef8586d935fca3f0fe91fe69d16a","iv":"Mm5sf1mYtGD5Pw0w","c":"Hl1C94obDTqSV/+yZBrBag8PcVpFCm3V4txlo5Byok7b0vMZgG/33nOeuarmK7dSm8SSS9lvk+1rRw=="},{"t":"f29de688426e1467d662b0b4c382e4d1","iv":"r0iddgV5dPYeYgC+","c":"smqBvyXVlGr4It3Y3eX1kixBc57UAuXVMK0va2KeSl8aLg/PjjKyBUF98s+2BhuO1iFbVZEfQ6CHLw=="},{"t":"f428d2950672f9370892377defffcecf","iv":"5/0HdP8ToxWtkmWT","c":"crdK76P6tMD9KDaPRhMrTlg3qhYqSAgsIgviwRq5ziRpOEfM+k8sMOYrPH7HoWKOTE5tj5bvbq1b+Q=="},{"t":"f4a8cbfc771877af306835c6f899c3ca","iv":"/UQX19uq4f5/hYyU","c":"htuPEFPDZvhTt+1EJ6DJTVYiBeGlzJRCSXw6SpgFDp7R2LaZhYuHFtHRPZ8kZbvdPOkMnXX0UWWw7A=="},{"t":"f4e3c01f6a052093d2f387676f7d21c0","iv":"Rt+r/MySRfVDOP29","c":"HI87TmTJv1D3uoiEyWvCEFqHRlWwvJ0lBKfpNTK+wx70p5obDvvWp5UsA3j9ORLewmu5xMu+5QahXg=="},{"t":"f6e772cd8abd6c34356b4db6d2297685","iv":"92xFI7Q5p/DMxr7X","c":"fddtKNfyA/NgGSzSJXdXjJT+qDDJSt24KMzGyl7lmlZyXJWvguhL7ges0bBrcsfTbK6Vmk1FFCzktg=="},{"t":"fd1e828cb39168b38e01ca1e4ecf4b1a","iv":"hpS/qCKXlngPGqzs","c":"aTwAF74ckLO6pYQhxLpCcZd1wKmouOkX0SQ4apiFpjzRze1oCHmEWN20NZ8+EdYjDJ1mC6o5fs2iUA=="},{"t":"ff0de06dd36b314c9a68fd9a9013d5fd","iv":"5ez+k/Z8ZtSEONY4","c":"H01tQ2IVxuwPBXp/bkng1YJQ1a5L+UiTGZMXF/io04BhPM/LNW9Kyj3VHCNb2dUJ1Gc5LyFZg8RdFg=="}]}</script>
+<script>
+{
+const DEMO=false; // ganti ke false setelah data asli dipasang
+const $=id=>document.getElementById(id);
+const enc=new TextEncoder(),dec=new TextDecoder();
+const b64=u=>btoa(String.fromCharCode(...u));
+const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const norm=s=>s.normalize('NFKC').toUpperCase().replace(/\s+/g,'');
+const subtle=window.crypto&&crypto.subtle;
+const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+let DATA=null;try{DATA=JSON.parse($('data').textContent)}catch(e){}
+let tries=0;
+
+async function derive(n,salt,iter){
+  const k=await subtle.importKey('raw',enc.encode(norm(n)),'PBKDF2',false,['deriveBits']);
+  const bits=new Uint8Array(await subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:iter},k,512));
+  const key=await subtle.importKey('raw',bits.slice(0,32),'AES-GCM',false,['encrypt','decrypt']);
+  const tag=[...bits.slice(32,48)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  return {key,tag};
+}
+async function check(n){
+  const {key,tag}=await derive(n,ub(DATA.salt),DATA.iter);
+  const it=DATA.items.find(i=>i.t===tag);
+  if(!it)return null;
+  return dec.decode(await subtle.decrypt({name:'AES-GCM',iv:ub(it.iv)},key,ub(it.c)));
+}
+function show(id){for(const s of document.querySelectorAll('.state'))s.classList.toggle('on',s.id===id)}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+$('demoNote').hidden=!DEMO;
+$('fVerify').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const v=norm($('noreg').value),err=$('eNoreg'),b=$('bVerify');
+  err.textContent='';
+  if(!v){err.textContent='Isi NoReg Anda terlebih dahulu.';$('noreg').focus();return}
+  if(v.length>40){err.textContent='Panjang NoReg tidak sesuai. Periksa kembali penulisannya.';return}
+  if(!subtle||!DATA){err.textContent='Peramban ini tidak mendukung verifikasi. Coba buka dengan Chrome, Edge, atau Safari terbaru.';return}
+  b.disabled=true;b.innerHTML='<span class="spin"></span>Memeriksa…';
+  tries++;
+  try{
+    const [url]=await Promise.all([check(v),wait(Math.min(600*tries,4000))]);
+    if(url){$('aSurvey').href=url;show('sOk');$('aSurvey').focus();setTimeout(()=>{try{location.assign(url)}catch(x){}},1200)}
+    else{show('sNo');$('bRetry').focus()}
+  }catch(x){err.textContent='Terjadi kendala saat memeriksa. Muat ulang halaman lalu coba lagi.'}
+  b.disabled=false;b.textContent='Verifikasi & Lanjutkan';
+});
+$('bRetry').addEventListener('click',()=>{show('sVerify');$('noreg').select();$('noreg').focus()});
+
+/* Panel peneliti: buka halaman dengan #admin */
+async function gen(){
+  const tpl=$('tpl').value.trim().replace(/\{noreg\}/gi,''),raw=$('list').value;
+  $('eTpl').textContent=$('eList').textContent='';
+  if(!/^https:\/\//.test(tpl)){$('eTpl').textContent='Tempel link survei lengkap, diawali https://';return}
+  const list=[...new Set(raw.split(/\r?\n/).map(norm).filter(Boolean))];
+  if(!list.length){$('eList').textContent='Isi minimal satu NoReg.';return}
+  const iter=100000,salt=crypto.getRandomValues(new Uint8Array(16)),items=[];
+  $('bGen').disabled=true;
+  for(let i=0;i<list.length;i++){
+    $('prog').textContent='Memproses '+(i+1)+' dari '+list.length+' NoReg…';
+    const {key,tag}=await derive(list[i],salt,iter);
+    const iv=crypto.getRandomValues(new Uint8Array(12));
+    const c=await subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(tpl));
+    items.push({t:tag,iv:b64(iv),c:b64(new Uint8Array(c))});
+  }
+  items.sort((a,b)=>a.t<b.t?-1:1);
+  $('out').value=JSON.stringify({v:1,iter,salt:b64(salt),items});
+  $('prog').textContent='Selesai: '+list.length+' NoReg unik (duplikat otomatis dibuang).';
+  $('bGen').disabled=false;
+}
+$('bGen').addEventListener('click',()=>gen().catch(()=>{$('prog').textContent='Gagal membuat data. Coba lagi.';$('bGen').disabled=false}));
+$('bCopy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText($('out').value);$('prog').textContent='Hasil sudah disalin.'}
+  catch(e){$('out').select();$('prog').textContent='Tekan Ctrl+C untuk menyalin.'}
+});
+$('bDl').addEventListener('click',()=>{
+  const d=$('out').value;
+  if(!d){$('prog').textContent='Klik "Buat data terenkripsi" dulu.';return}
+  const html=SRC.replace(/(<script id="data" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+d+b).replace('const DEMO=true;','const DEMO=false;');
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='index.html';document.body.appendChild(a);a.click();a.remove();
+  $('prog').textContent='File index.html terunduh. Unggah file ini ke hosting.'}
+  catch(e){$('prog').textContent='Unduhan diblokir di halaman ini. Buka file index.html langsung dari komputer.'}
+});
+function route(){show(location.hash==='#admin'?'sAdmin':'sVerify')}
+addEventListener('hashchange',route);route();
+}
+</script></body></html>
